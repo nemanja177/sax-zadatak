@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<studenti>
+    <student indeks="SF-100/18">
+        <ime>Petar</ime>
+        <prezime>Petrović</prezime>
+        <ocene>
+            <ocena predmet="XML tehnologije">10</ocena>
+            <ocena predmet="Internet mreže">9</ocena>
+        </ocene>
+    </student>
+    <student indeks="SF-101/18">
+        <ime>Nina</ime>
+        <prezime>Nikolić</prezime>
+        <ocene>
+            <ocena predmet="XML tehnologije">10</ocena>
+            <ocena predmet="Web dizajn">10</ocena>
+            <ocena predmet="Osnove baza podataka">10</ocena>
+        </ocene>
+    </student>
+    <student indeks="SF-102/18">
+        <ime>Jovan</ime>
+        <prezime>Jovanović</prezime>
+        <ocene>
+            <ocena predmet="Upravljanje projektima">9</ocena>
+            <ocena predmet="Internet mreže">8</ocena>
+        </ocene>
+    </student>
+    <student indeks="SF-103/18">
+        <ime>Iva</ime>
+        <prezime>Ivanović</prezime>
+        <ocene>
+            <ocena predmet="XML tehnologije">10</ocena>
+            <ocena predmet="Upravljanje projektima">8</ocena>
+        </ocene>
+    </student>
+</studenti>
