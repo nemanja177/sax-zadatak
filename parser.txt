@@ -1,0 +1,42 @@
+public class StudentiSAXParser extends DefaultHandler {
+
+    private Studenti studentiKatalog = new Studenti();
+    
+    private Student currentStudent;
+    private Ocena currentOcena;
+    private String text;
+    private String currentPredmetAttr; 
+
+    public Studenti getStudentiKatalog() {
+        return studentiKatalog;
+    }
+
+    public void startElement(String namespaceURI, String sName, String qName, Attributes attrs) throws SAXException {
+    	if ( qName.equalsIgnoreCase("student")) {
+    		currentStudent = new Student();
+    		currentStudent.setBrojIndeksa(attrs.getValue("indeks"));
+    	} else if ( qName.equalsIgnoreCase("ocena") ) {
+    		currentOcena = new Ocena();
+    		currentOcena.setPredmet(attrs.getValue("predmet"));
+	
+    	}
+    }
+    
+    public void characters(char buf[],int offset,int len) throws SAXException {
+    	text = new String(buf, offset, len).trim();
+    }
+    
+    public void endElement(String namespaceURI, String sName, String qName ) throws SAXException {
+    	if ( qName.equalsIgnoreCase("student")) {
+    		studentiKatalog.getStudenti().add(currentStudent);
+    		currentStudent = null;
+    	} else if ( qName.equalsIgnoreCase("ime")) {
+    		currentStudent.setIme(text);
+    	} else if ( qName.equalsIgnoreCase("prezime")) {
+    		currentStudent.setPrezime(text);
+    	} else if ( qName.equalsIgnoreCase("ocena")) {
+    		currentOcena.setOcena(Integer.parseInt(text));
+    		currentStudent.getOcene().add(currentOcena);
+    		currentOcena = null;
+    	}
+    }
