@@ -40,3 +40,17 @@ public class StudentiSAXParser extends DefaultHandler {
     		currentOcena = null;
     	}
     }
+
+
+try {
+			SAXParserFactory factory = SAXParserFactory.newInstance();
+			SAXParser parser = factory.newSAXParser();
+			StudentiSAXParser studentiParser = new StudentiSAXParser();
+			parser.parse(new File("bin/data/student.xml"), studentiParser);
+			
+			Studenti rezultat = studentiParser.getStudentiKatalog();
+			System.out.println(rezultat);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
